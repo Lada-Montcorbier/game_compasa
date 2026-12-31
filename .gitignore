@@ -1,0 +1,12 @@
+# Why this file exists: keeps installs, build output, local secrets and editor clutter out of the repo.
+node_modules/
+dist/
+coverage/
+target/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

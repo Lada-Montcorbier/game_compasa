@@ -1,0 +1,5 @@
+# Why this file exists: Prettier skips files it doesn't own — the lockfile is written by pnpm.
+pnpm-lock.yaml
+node_modules/
+dist/
+coverage/

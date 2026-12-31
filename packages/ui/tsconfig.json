@@ -1,0 +1,9 @@
+// Why this file exists: lets `tsc` and the type-aware lint rules check this package's TypeScript
+// with the shared strict settings.
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts"]
+}

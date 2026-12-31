@@ -1,0 +1,18 @@
+# Why this file exists: dependency and action updates arrive once a month, grouped into one pull
+# request per ecosystem, instead of a stream of single bumps (rule 35).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      npm-monthly:
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions-monthly:
+        patterns: ['*']

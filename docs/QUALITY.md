@@ -1,0 +1,20 @@
+<!-- Why this file exists: rule 8 — every known gap is written down with its plan, so nothing is quietly skipped. -->
+
+# Quality
+
+Status: **open** (not started), **in progress**, **closed** (done, with the PR that closed it).
+
+| Gap                                                     | Rule   | Plan                                                                                                                                          | Status |
+| ------------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| CI has no build, permissions test or smoke test yet     | 44     | Build arrives with the first app package (phase 2); smoke test with the first screen; permissions test with the catalog service's first route | open   |
+| No coverage floors yet                                  | 43     | Add floors per package once the engine has real code (phase 1, engine PR); the tokens test alone isn't worth a floor                          | open   |
+| Fonts are not self-hosted yet                           | 27     | Ship Bricolage Grotesque and Hanken Grotesk files with the app (SIL Open Font Licence) so the content security policy needs no outside origin | open   |
+| No content security policy or security headers yet      | 27     | Set in the Tauri config and the web app's host config with the first screen                                                                   | open   |
+| No string dictionaries yet                              | 20     | Add the typed dictionary module with the first screen; English first                                                                          | open   |
+| No base styles or component families yet                | 17, 18 | Add with the first screen; tokens exist now                                                                                                   | open   |
+| JSON files can't carry a "why this file exists" comment | 10     | Each package.json says it in its `description`; other JSON files are config whose purpose the file name states                                | open   |
+| Phone mockup of Discover in Verdant not drawn yet       | 2      | Draw before the Discover screen is built (phase 2)                                                                                            | open   |
+| No data model decision page yet                         | 8      | Written with the data-model PR (phase 1)                                                                                                      | open   |
+| AI tag pricing unknown                                  | —      | Price per 1,000 games and a monthly cap, approved before phase 5 work starts                                                                  | open   |
+| Uptime checks, error tracking, backups, runbook         | 40     | Before real users: with the catalog service going live                                                                                        | open   |
+| Release builds and code signing not set up              | 37     | CI release workflow on tags with the desktop shell (phase 2); signing options priced before the first public release                          | open   |
