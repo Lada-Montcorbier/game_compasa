@@ -6,8 +6,8 @@ The full reasoning is in the [design note](https://claude.ai/artifact/TGfN3tipte
 
 ## Phase 1 · Foundation
 
-- [ ] Repo foundation: rules, docs, tooling, CI, Verdant design tokens _(this PR)_
-- [ ] Data model and factor registry: factors as records (kind, groups, default weight, value source, mapping rule, owner), game values as 0–3 levels with source and confidence
+- [x] Repo foundation: rules, docs, tooling, CI, Verdant design tokens (#1)
+- [ ] Data model and factor registry: factors as records (kind, groups, value scope, owner), game values as 0–3 levels with source and confidence, player hard lines, versioned profile _(this PR)_
 - [ ] Engine package ported from the Game compass sheet: hard lines and vetoes, weighted taste model, interacting rules (exceptional, survival lens, aesthetic match, dealbreaker combo), plays-like similarity, mood, variety, early-access and unreleased ranges
 - [ ] Import of the sheet's 50 rated games and 39 candidates as the first data and regression suite
 - [ ] Honest accuracy check: leave-one-out, reporting exact-band hits, within-one-band hits and average error in rating points
@@ -17,7 +17,7 @@ The full reasoning is in the [design note](https://claude.ai/artifact/TGfN3tipte
 ## Phase 2 · Catalog and Discover
 
 - [ ] Catalog service: daily sync from IGDB and SteamSpy, compact catalog file for the app, rate-limited, no personal data
-- [ ] Automatic factor values from Steam tags and IGDB fields
+- [ ] Automatic factor values from Steam tags and IGDB fields (adds the mapping rule and new value sources to the model)
 - [ ] Desktop shell (Tauri) and installable web app for phones, from one React codebase
 - [ ] Discover screen (Verdant): list, filter bar on PC, filter sheet on phone, "why it fits you" panel
 - [ ] Filters: release window (older, new, upcoming), status (released, early access, coming), shelf (not owned, wishlist, owned, playing, played, skipped), mood, hide vetoed, minimum match, price, store, single-player or co-op
@@ -67,3 +67,4 @@ The full reasoning is in the [design note](https://claude.ai/artifact/TGfN3tipte
 | Free, open source (MIT), public repo, CI release builds          | [0004](decisions/0004-open-source-and-ci.md)              |
 | Ratings on 1–10 in half points, bands as labels, honest accuracy | [0005](decisions/0005-rating-scale-and-accuracy.md)       |
 | Visual direction: Verdant                                        | [0006](decisions/0006-visual-direction.md)                |
+| Data model: factor records, shared catalog, local profile        | [0007](decisions/0007-data-model.md)                      |

@@ -1,0 +1,16 @@
+{
+  "name": "@game-compass/model",
+  "private": true,
+  "description": "The one shared definition of Game compass data: factors, games, factor values, rule settings and the player profile, as zod schemas every other package imports.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}
