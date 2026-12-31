@@ -1,0 +1,6 @@
+# Why this file exists: it tells pnpm which folders are packages of one workspace,
+# so the app, the engine and the catalog service can share one module of rules (rule 12).
+packages:
+  - 'apps/*'
+  - 'packages/*'
+  - 'services/*'

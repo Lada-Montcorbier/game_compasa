@@ -1,0 +1,13 @@
+{
+  "name": "@game-compass/ui",
+  "private": true,
+  "description": "The one CSS system for Game compass: design tokens now, base styles and component families as screens are built.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./src/tokens.css"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

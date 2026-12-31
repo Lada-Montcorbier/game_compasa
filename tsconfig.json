@@ -1,0 +1,9 @@
+// Why this file exists: covers the root config files written in TypeScript, so they are
+// typechecked and linted like the packages are.
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["vitest.config.ts"]
+}

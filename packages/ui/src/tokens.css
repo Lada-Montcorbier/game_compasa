@@ -1,0 +1,89 @@
+/*
+ * Why this file exists: it is the only place the Verdant look is defined (rule 17).
+ * Every colour, size, font, radius and motion speed in the app is one of these variables;
+ * stylelint refuses raw values anywhere else, and tokens.test.ts checks the colour pairs
+ * meet the contrast floors before they reach a screen.
+ */
+
+:root {
+  /* Ground and surfaces, darkest to lightest. */
+  --color-bg: #0a0f0d;
+  --color-surface: #111916;
+  --color-surface-raised: #16211d;
+  --color-surface-selected: #1c2a24;
+
+  /* Dividers are decoration; control borders must reach 3:1 so a button's edge is visible. */
+  --color-divider: #1f2b27;
+  --color-control-border: #557265;
+  --color-control-border-selected: #3a8560;
+
+  /* Text, strongest to quietest. */
+  --color-text: #e6edea;
+  --color-text-soft: #b5c4be;
+  --color-text-muted: #8fa19a;
+
+  /* The one accent: emerald. */
+  --color-accent: #3dd68c;
+  --color-accent-text: #5be0a0;
+  --color-on-accent: #06170f;
+  --color-accent-soft: #12301f;
+  --color-on-accent-soft: #bff5da;
+
+  /* Negative factors and warnings. */
+  --color-negative-text: #f29a8a;
+  --color-negative-soft: #2a1512;
+  --color-on-negative-soft: #f5c7be;
+
+  /* Type: Bricolage Grotesque for headings and big numbers, Hanken Grotesk for everything else. */
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-md: 0.9375rem;
+  --font-size-field: 1rem;
+  --font-size-lg: 1.0625rem;
+  --font-size-xl: 1.375rem;
+  --font-size-2xl: 1.75rem;
+  --font-size-3xl: 2.5rem;
+  --font-size-hero: 4rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 600;
+  --font-weight-display: 700;
+  --letter-spacing-display: -0.035em;
+  --letter-spacing-label: 0.12em;
+
+  /* Spacing on a 4 px grid. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Radii and the minimum tap target from rule 23. */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 999px;
+  --tap-target: 2.75rem;
+
+  /* Verdant has no drop shadows; the focus ring is the only raised edge. */
+  --shadow-focus: 0 0 0 3px var(--color-control-border-selected);
+
+  /* Motion speeds (rule 21): two only. */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+  }
+}
