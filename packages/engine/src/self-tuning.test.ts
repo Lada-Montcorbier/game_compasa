@@ -8,7 +8,7 @@ import {
   ruleFactors,
   type Profile,
 } from '@game-compass/model';
-import { sheetCatalog, sheetProfile } from '@game-compass/sheet-data';
+import { sheetCatalog, sheetFactorIds, sheetProfile } from '@game-compass/sheet-data';
 import { describe, expect, it } from 'vitest';
 import type { AccuracyReport, Prediction } from './accuracy.ts';
 import { chooseTuning, tuneSettings } from './self-tuning.ts';
@@ -67,8 +67,9 @@ describe('chooseTuning', () => {
 });
 
 describe('tuneSettings', () => {
-  const tune = (profile: Profile) =>
-    tuneSettings(sheetCatalog, profile, builtInFactors, ruleFactors);
+  // On the sheet's own 36 factors, whose behaviour these cases were measured on.
+  const sheetFactors = builtInFactors.filter((factor) => sheetFactorIds.has(factor.id));
+  const tune = (profile: Profile) => tuneSettings(sheetCatalog, profile, sheetFactors, ruleFactors);
 
   it('waits for 30 ratings', () => {
     const few = { ...sheetProfile, ratings: sheetProfile.ratings.slice(0, 29) };

@@ -28,11 +28,11 @@ describe('isBigMiss', () => {
 });
 
 describe('applyMissReasons', () => {
-  // Tainted Grail: rated 7, predicted 9; less exceptional than its level said, and it fell off.
+  // Tainted Grail: rated 7, predicted 9; less exceptional than its level said.
   const tainted = gid('tainted-grail-the-fall-of-avalon');
   const reasons: MissReason[] = [
     { kind: 'factor', factorId: fid('exceptional-craft'), direction: 'weaker' },
-    { kind: 'idea', idea: 'falls-off-late' },
+    { kind: 'idea', idea: 'weaker-than-the-first' },
   ];
   const updated = applyMissReasons(sheetProfile, tainted, reasons, levels);
 
@@ -82,14 +82,14 @@ describe('applyMissReasons', () => {
 describe('suggestFactors', () => {
   const explain = (profile: Profile, game: string, reason: MissReason) =>
     applyMissReasons(profile, gid(game), [reason], levels);
-  const fallsOff: MissReason = { kind: 'idea', idea: 'falls-off-late' };
-  const buggy: MissReason = { kind: 'idea', idea: 'bugs-jank' };
+  const weakerSequel: MissReason = { kind: 'idea', idea: 'weaker-than-the-first' };
+  const carried: MissReason = { kind: 'idea', idea: 'hook-carried-it' };
 
   it('suggests nothing until a reason explains three misses', () => {
     const two = explain(
-      explain(sheetProfile, 'hogwarts-legacy', fallsOff),
+      explain(sheetProfile, 'hogwarts-legacy', weakerSequel),
       'mass-effect-legendary-edition',
-      fallsOff,
+      weakerSequel,
     );
     expect(suggestFactors(two)).toEqual([]);
   });
@@ -101,18 +101,18 @@ describe('suggestFactors', () => {
       'mass-effect-legendary-edition',
       'tainted-grail-the-fall-of-avalon',
     ]) {
-      profile = explain(profile, game, fallsOff);
+      profile = explain(profile, game, weakerSequel);
     }
     for (const game of ['divinity-ii', 'dragon-age-inquisition', 'daggerfall', 'deus-ex']) {
-      profile = explain(profile, game, buggy);
+      profile = explain(profile, game, carried);
     }
     expect(suggestFactors(profile)).toEqual([
       {
-        idea: 'bugs-jank',
+        idea: 'hook-carried-it',
         gameIds: ['dragon-age-inquisition', 'divinity-ii', 'daggerfall', 'deus-ex'],
       },
       {
-        idea: 'falls-off-late',
+        idea: 'weaker-than-the-first',
         gameIds: [
           'tainted-grail-the-fall-of-avalon',
           'hogwarts-legacy',

@@ -35,9 +35,9 @@ const catalog: Catalog = catalogSchema.parse({
 });
 
 describe('built-in registry', () => {
-  it('holds the 36 factors carried over from the sheet, each id once', () => {
-    expect(builtInFactors).toHaveLength(36);
-    expect(new Set(builtInFactors.map((factor) => factor.id)).size).toBe(36);
+  it('holds the sheet’s 36 factors and the 2 added since, each id once', () => {
+    expect(builtInFactors).toHaveLength(38);
+    expect(new Set(builtInFactors.map((factor) => factor.id)).size).toBe(38);
   });
 
   it('marks only taste-bound factors as personal', () => {

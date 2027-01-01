@@ -66,4 +66,16 @@ describe('imported sheet', () => {
   it('gives a rated game the played shelf, even where the candidate list said skipped', () => {
     expect(shelf('clair-obscur-expedition-33')).toBe('played');
   });
+
+  it('holds the proposed late and bugs levels as manual and unconfirmed, none for unreleased games', () => {
+    const proposed = sheetCatalog.values.filter(
+      (v) => v.factorId === 'falls-off-late' || v.factorId === 'bugs-jank',
+    );
+    expect(proposed.length).toBeGreaterThan(0);
+    expect(proposed.every((v) => v.source === 'manual' && v.confidence <= 0.8)).toBe(true);
+    const unreleased = new Set(
+      sheetCatalog.games.filter((g) => g.status === 'coming').map((g) => g.id),
+    );
+    expect(proposed.some((v) => unreleased.has(v.gameId))).toBe(false);
+  });
 });

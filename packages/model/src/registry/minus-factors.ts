@@ -175,4 +175,20 @@ export const minusFactors: BuiltInFactor[] = [
     groups: [],
     valueScope: 'shared',
   },
+  {
+    id: 'falls-off-late',
+    name: 'Falls off late',
+    description: 'Strong start, then thins out: a rushed, repetitive or empty late game',
+    kind: 'soft-minus',
+    groups: [],
+    valueScope: 'shared',
+  },
+  {
+    id: 'bugs-jank',
+    name: 'Bugs / jank',
+    description: 'Crashes, broken quests or rough edges that get in the way',
+    kind: 'soft-minus',
+    groups: [],
+    valueScope: 'shared',
+  },
 ];

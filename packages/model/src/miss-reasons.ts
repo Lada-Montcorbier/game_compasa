@@ -13,14 +13,10 @@ export const missRules = {
 
 /**
  * Reasons no factor measures yet. Each one that keeps explaining misses becomes a suggestion to
- * add it as a factor. The first four come from the owner's own sheet notes.
+ * add it as a factor. They come from the owner's own sheet notes; "falls off late" and "bugs /
+ * jank" started here and became factors.
  */
-export const missIdeaSchema = z.enum([
-  'falls-off-late',
-  'bugs-jank',
-  'weaker-than-the-first',
-  'hook-carried-it',
-]);
+export const missIdeaSchema = z.enum(['weaker-than-the-first', 'hook-carried-it']);
 export type MissIdea = z.infer<typeof missIdeaSchema>;
 
 export const missReasonSchema = z.discriminatedUnion('kind', [

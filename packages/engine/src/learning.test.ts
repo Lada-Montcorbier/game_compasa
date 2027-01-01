@@ -9,16 +9,23 @@ import {
   profileSchema,
   resolveRuleSettings,
 } from '@game-compass/model';
-import { sheetCatalog, sheetExpected, sheetProfile } from '@game-compass/sheet-data';
+import {
+  sheetCatalog,
+  sheetExpected,
+  sheetFactorIds,
+  sheetProfile,
+} from '@game-compass/sheet-data';
 import { describe, expect, it } from 'vitest';
 import { levelsByGame, levelStrength } from './game-levels.ts';
 import { learnWeights } from './learning.ts';
 import { blendWeight, learnedShareFor, usedWeights } from './weights.ts';
 
 const settings = resolveRuleSettings(sheetProfile.ruleSettings);
-const sheetLevels = levelsByGame(sheetCatalog, sheetProfile, builtInFactors);
-const learned = learnWeights(sheetProfile, sheetLevels, builtInFactors, settings);
-const used = usedWeights(sheetProfile, learned, builtInFactors, settings);
+/** The sheet's own 36 factors: it never knew the ones added since. */
+const sheetFactors = builtInFactors.filter((factor) => sheetFactorIds.has(factor.id));
+const sheetLevels = levelsByGame(sheetCatalog, sheetProfile, sheetFactors);
+const learned = learnWeights(sheetProfile, sheetLevels, sheetFactors, settings);
+const used = usedWeights(sheetProfile, learned, sheetFactors, settings);
 const id = (value: string) => factorIdSchema.parse(value);
 
 describe('parity with the sheet', () => {
@@ -90,14 +97,14 @@ describe('levelsByGame', () => {
 describe('learnWeights', () => {
   it('learns nothing from fewer than two ratings', () => {
     const one = { ...sheetProfile, ratings: sheetProfile.ratings.slice(0, 1) };
-    const result = learnWeights(one, sheetLevels, builtInFactors, settings);
+    const result = learnWeights(one, sheetLevels, sheetFactors, settings);
     expect([...result.values()].every((w) => w === 0)).toBe(true);
-    expect(result.size).toBe(builtInFactors.length);
+    expect(result.size).toBe(sheetFactors.length);
   });
 
   it('pulls learned weights towards zero as caution rises', () => {
     const size = (caution: number) => {
-      const result = learnWeights(sheetProfile, sheetLevels, builtInFactors, {
+      const result = learnWeights(sheetProfile, sheetLevels, sheetFactors, {
         ...settings,
         learningCaution: caution,
       });
@@ -108,7 +115,7 @@ describe('learnWeights', () => {
 
   it('gives the same answer every time and leaves the profile unchanged', () => {
     const before = JSON.stringify(sheetProfile);
-    const again = learnWeights(sheetProfile, sheetLevels, builtInFactors, settings);
+    const again = learnWeights(sheetProfile, sheetLevels, sheetFactors, settings);
     expect([...again]).toEqual([...learned]);
     expect(JSON.stringify(sheetProfile)).toBe(before);
   });
@@ -142,10 +149,10 @@ describe('learnedShareFor', () => {
 
   it('keeps a new player close to their own weights', () => {
     const five = { ...sheetProfile, ratings: sheetProfile.ratings.slice(0, 5) };
-    const fewLearned = learnWeights(five, sheetLevels, builtInFactors, settings);
-    const fewUsed = usedWeights(five, fewLearned, builtInFactors, settings);
+    const fewLearned = learnWeights(five, sheetLevels, sheetFactors, settings);
+    const fewUsed = usedWeights(five, fewLearned, sheetFactors, settings);
     const drift = (weights: typeof used) =>
-      builtInFactors.reduce(
+      sheetFactors.reduce(
         (sum, f) =>
           sum + Math.abs((weights.factors.get(f.id) ?? 0) - (sheetProfile.weights[f.id] ?? 0)),
         0,
