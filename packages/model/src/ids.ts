@@ -14,3 +14,8 @@ export type FactorId = z.infer<typeof factorIdSchema>;
 
 export const gameIdSchema = idSchema.brand<'GameId'>();
 export type GameId = z.infer<typeof gameIdSchema>;
+
+/** True when no id appears twice; shared by every list whose entries must be distinct. */
+export function hasNoRepeats(ids: readonly string[]): boolean {
+  return new Set(ids).size === ids.length;
+}

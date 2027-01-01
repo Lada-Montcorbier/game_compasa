@@ -7,9 +7,10 @@ The full reasoning is in the [design note](https://claude.ai/artifact/TGfN3tipte
 ## Phase 1 · Foundation
 
 - [x] Repo foundation: rules, docs, tooling, CI, Verdant design tokens (#1)
-- [ ] Data model and factor registry: factors as records (kind, groups, value scope, owner), game values as 0–3 levels with source and confidence, player hard lines, versioned profile (#2)
+- [x] Data model and factor registry: factors as records (kind, groups, value scope, owner), game values as 0–3 levels with source and confidence, player hard lines, versioned profile (#2)
+- [ ] Factor variants: sub-options players can weight or ignore, starting with Custom character (female, male) and Fixed protagonist (female lead, male lead) _(this PR)_
 - [ ] Engine package ported from the Game compass sheet: hard lines and vetoes, weighted taste model, interacting rules (exceptional, survival lens, aesthetic match, dealbreaker combo), plays-like similarity, mood, variety, early-access and unreleased ranges
-- [ ] Import of the sheet's 50 rated games and 39 candidates as the first data and regression suite _(this PR)_
+- [x] Import of the sheet's 50 rated games and 39 candidates as the first data and regression suite (#3)
 - [ ] Honest accuracy check: leave-one-out, reporting exact-band hits, within-one-band hits and average error in rating points
 
 **Gate:** the engine reproduces the sheet's scores, and its honest accuracy is known.
@@ -62,8 +63,6 @@ The full reasoning is in the [design note](https://claude.ai/artifact/TGfN3tipte
 
 Ideas raised while building. Each gets a design note before any code.
 
-- [ ] **Factor variants** (owner's request): sub-options under a factor that players can weight or ignore, starting with Custom character (female, male) and Fixed protagonist (female lead, male lead). Design note: https://claude.ai/artifact/8gMbXxme5WavpJqoS8z8Ma. Tied to: data model, sheet import, engine port, onboarding quiz, factor packs.
-
 - [ ] **Verdict-only games as training data:** the sheet's Played tab has 184 games with a verdict but no factor levels. Once automatic levels exist (phase 2), they become band-level training examples, nearly four times today's 50. Tied to: automatic factor values, Bayesian weights.
 - [ ] **Unknown vs absent levels:** a level of 0 means "checked, not there"; a missing level should mean "nobody checked". Needed before tags fill levels automatically. Tied to: automatic factor values, score ranges.
 - [ ] **Co-op verdicts:** the sheet's Co-op tab (15 games) as seed data for co-op match. Tied to: co-op match.
@@ -81,3 +80,4 @@ Ideas raised while building. Each gets a design note before any code.
 | Ratings on 1–10 in half points, bands as labels, honest accuracy | [0005](decisions/0005-rating-scale-and-accuracy.md)       |
 | Visual direction: Verdant                                        | [0006](decisions/0006-visual-direction.md)                |
 | Data model: factor records, shared catalog, local profile        | [0007](decisions/0007-data-model.md)                      |
+| Factor variants, scored by the best option a game offers         | [0008](decisions/0008-factor-variants.md)                 |

@@ -2,7 +2,7 @@
 // player: games and their factor levels. It never holds anything personal (rule 33).
 import { z } from 'zod';
 import { factorLevelSchema } from './factor.ts';
-import { factorIdSchema, gameIdSchema } from './ids.ts';
+import { factorIdSchema, gameIdSchema, hasNoRepeats, idSchema } from './ids.ts';
 
 export const releaseStatusSchema = z.enum(['released', 'early-access', 'coming']);
 export type ReleaseStatus = z.infer<typeof releaseStatusSchema>;
@@ -29,6 +29,12 @@ export const factorValueSchema = z.strictObject({
   gameId: gameIdSchema,
   factorId: factorIdSchema,
   level: factorLevelSchema,
+  /** Which of the factor's variants this game offers; only for factors that define variants. */
+  variants: z
+    .array(idSchema)
+    .min(1)
+    .refine(hasNoRepeats, { error: 'Variants must not repeat' })
+    .optional(),
   source: valueSourceSchema,
   /** 0–1. Low confidence widens a game's score range instead of being trusted blindly. */
   confidence: z.number().min(0).max(1),

@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "weights": {"custom-character": 15, "dark-tone": 10, "distinct-world": 10, "grey-choices": 10, "companions": 8, "survival-building": 8, "comfortable-combat": 5, "modern-smooth": 15, "fixed-protagonist": -10, "tech-in-fantasy": -10, "dodge-heavy": -15, "mmo-traits": -30, "railroaded": -10, "clunky-old": -8, "nausea-risk": -10, "sanitised": -10, "jump-scares": -10, "mental-illness-themes": -20, "top-down": -5, "player-sexual": -2, "extra-launcher": -5, "depressing": -10, "repetitive": -20, "exceptional-craft": 15, "robotic-companions": -15, "zero-to-hero": 10, "history-grit": 8, "own-aesthetic": 15, "cutesy-art": -5, "disliked-combat": -10, "story-not-game": -10, "sci-fi": -8, "occult-horror": 5, "slasher-horror": -20, "free-form-building": 10},
+  "variantWeights": {"custom-character": {"female": 15, "male": 0}, "fixed-protagonist": {"female-lead": 0, "male-lead": -10}},
   "hardLines": ["mental-illness-themes", "slasher-horror"],
   "ruleSettings": {},
   "ratings": [

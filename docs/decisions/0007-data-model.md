@@ -16,7 +16,7 @@ Decided 2026-12-31. Design note: [data model](https://claude.ai/artifact/Wqej2Kw
 
 **Decision.**
 
-- **Factors are records** (`packages/model/src/factor.ts`): id, name, description, kind (plus, soft minus, hard minus), groups, value scope, owner. Adding a category is adding a record.
+- **Factors are records** (`packages/model/src/factor.ts`): id, name, description, kind (plus, soft minus, hard minus), groups, value scope, optional variants (decision 0008). Adding a category is adding a record.
 - **Vetoes are a player's hard lines, not a factor kind.** One player's veto is another's mild dislike, so `profile.hardLines` lists the factors that rule a game out for that player.
 - **Shared or personal values.** A shared factor has one level per game in the catalog. A personal factor (your aesthetic, combat you like or dislike) only has levels in a player's own overrides; the reference check refuses it in the catalog.
 - **Weights live only in profiles.** The registry carries no default weights, so a new player never inherits someone else's taste; the sheet's weights arrive with the import as the owner's profile.
@@ -24,4 +24,4 @@ Decided 2026-12-31. Design note: [data model](https://claude.ai/artifact/Wqej2Kw
 - **Rule settings are defined once** (`rule-settings.ts`) with default, min and max; a profile stores only what the player changed.
 - **The profile carries `schemaVersion`.** Older versions upgrade step by step; newer ones are refused rather than guessed at. Steps only add (rule 36).
 
-**Consequences.** The engine reads three inputs: registry, catalog, profile. A player's override always wins over the catalog. Built-in names are worded for any player ("Custom character", "Fixed protagonist"); the owner's own wording can come back as custom factors in phase 4.
+**Consequences.** The engine reads three inputs: registry, catalog, profile. A player's override always wins over the catalog. Built-in names are worded for any player ("Custom character", "Fixed protagonist"); what each player cares about inside them is expressed through variants (decision 0008).

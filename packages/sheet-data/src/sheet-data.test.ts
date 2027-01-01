@@ -50,6 +50,19 @@ describe('imported sheet', () => {
     expect(sheetCatalog.games.find((g) => g.id === 'bellwright')?.status).toBe('early-access');
   });
 
+  it('records the protagonist variants the sheet measured, and her weights for them', () => {
+    const variantsOf = (factorId: string) =>
+      sheetCatalog.values.filter((v) => v.factorId === factorId).map((v) => v.variants);
+    expect(variantsOf('custom-character')).toHaveLength(50);
+    expect(variantsOf('custom-character').every((v) => v?.join() === 'female')).toBe(true);
+    expect(variantsOf('fixed-protagonist')).toHaveLength(17);
+    expect(variantsOf('fixed-protagonist').every((v) => v?.join() === 'male-lead')).toBe(true);
+    expect(sheetProfile.variantWeights).toEqual({
+      'custom-character': { female: 15, male: 0 },
+      'fixed-protagonist': { 'female-lead': 0, 'male-lead': -10 },
+    });
+  });
+
   it('gives a rated game the played shelf, even where the candidate list said skipped', () => {
     expect(shelf('clair-obscur-expedition-33')).toBe('played');
   });

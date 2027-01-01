@@ -3,7 +3,7 @@
 // document, which is also the file they export to move between PC and phone.
 import { z } from 'zod';
 import { factorLevelSchema } from './factor.ts';
-import { factorIdSchema, gameIdSchema } from './ids.ts';
+import { factorIdSchema, gameIdSchema, idSchema } from './ids.ts';
 import { ruleSettingOverridesSchema } from './rule-settings.ts';
 
 /** 1–10 in half points: 20 steps, matching how players already rate (6.5, 7.5). */
@@ -35,6 +35,8 @@ export const shelfEntrySchema = z.strictObject({
 });
 export type ShelfEntry = z.infer<typeof shelfEntrySchema>;
 
+const weightSchema = z.number().min(-50).max(50);
+
 /** Bump only together with a migration step in migrations.ts. */
 export const currentProfileVersion = 1;
 
@@ -42,7 +44,12 @@ export const profileSchema = z
   .strictObject({
     schemaVersion: z.literal(currentProfileVersion),
     /** How much each factor matters to this player. A factor with no weight has no effect. */
-    weights: z.record(factorIdSchema, z.number().min(-50).max(50)),
+    weights: z.record(factorIdSchema, weightSchema),
+    /**
+     * Weights for single variants, e.g. a female custom character +15, a male one 0. A variant
+     * left out uses its factor's weight. Added in version 1 as optional, so older files load.
+     */
+    variantWeights: z.record(factorIdSchema, z.record(idSchema, weightSchema)).optional(),
     /** Factors that rule a game out entirely for this player, whatever else it does well. */
     hardLines: z.array(factorIdSchema),
     ruleSettings: ruleSettingOverridesSchema,
