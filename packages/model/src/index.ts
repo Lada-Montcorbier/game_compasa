@@ -4,6 +4,7 @@ export * from './catalog.ts';
 export * from './factor.ts';
 export * from './ids.ts';
 export * from './migrations.ts';
+export * from './miss-reasons.ts';
 export * from './profile.ts';
 export * from './references.ts';
 export * from './registry.ts';

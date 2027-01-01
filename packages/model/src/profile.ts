@@ -4,6 +4,7 @@
 import { z } from 'zod';
 import { factorLevelSchema } from './factor.ts';
 import { factorIdSchema, gameIdSchema, idSchema } from './ids.ts';
+import { missReasonsSchema } from './miss-reasons.ts';
 import {
   resolveRuleSettings,
   ruleSettingOverridesSchema,
@@ -18,6 +19,8 @@ export const ratingSchema = z.strictObject({
   rating: ratingValueSchema,
   /** UTC timestamp (rule 39). */
   ratedAt: z.iso.datetime(),
+  /** Why it landed far from the prediction, when the player said. Optional in version 1. */
+  reasons: missReasonsSchema.optional(),
 });
 export type Rating = z.infer<typeof ratingSchema>;
 
