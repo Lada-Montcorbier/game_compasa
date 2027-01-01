@@ -8,8 +8,10 @@ The full reasoning is in the [design note](https://claude.ai/artifact/TGfN3tipte
 
 - [x] Repo foundation: rules, docs, tooling, CI, Verdant design tokens (#1)
 - [x] Data model and factor registry: factors as records (kind, groups, value scope, owner), game values as 0–3 levels with source and confidence, player hard lines, versioned profile (#2)
-- [ ] Factor variants: sub-options players can weight or ignore, starting with Custom character (female, male) and Fixed protagonist (female lead, male lead) _(this PR)_
-- [ ] Engine package ported from the Game compass sheet: hard lines and vetoes, weighted taste model, interacting rules (exceptional, survival lens, aesthetic match, dealbreaker combo), plays-like similarity, mood, variety, early-access and unreleased ranges
+- [x] Factor variants: sub-options players can weight or ignore, starting with Custom character (female, male) and Fixed protagonist (female lead, male lead) (#4)
+- [x] Engine design note, approved 2027-01-01: small steps in a fixed order, a rating line fitted to each player, parity with the sheet first
+- [ ] Engine learning: ridge regression, blended weights, coverage floors _(this PR)_
+- [ ] Engine scoring ported from the Game compass sheet: hard lines and vetoes, weighted taste model, interacting rules (exceptional, survival lens, aesthetic match, dealbreaker combo), plays-like similarity, mood, variety, early-access and unreleased ranges
 - [x] Import of the sheet's 50 rated games and 39 candidates as the first data and regression suite (#3)
 - [ ] Honest accuracy check: leave-one-out, reporting exact-band hits, within-one-band hits and average error in rating points
 
@@ -31,6 +33,7 @@ The full reasoning is in the [design note](https://claude.ai/artifact/TGfN3tipte
 ## Phase 3 · Learning
 
 - [ ] Rating on a 1–10 scale in half points; bands shown as labels; both measured
+- [ ] Onboarding (moved here from phase 4; design note with mockups first): genres to narrow the catalog, "hard no" chips mapped to factors, "which have you played?" then a tier list of 10–15 played games chosen to differ most, and "this or that" on unplayed games counted as appeal. Shares parts with the rate queue, "this or that" and the Steam import
 - [ ] Rate queue (one game at a time, swipe or tap, keyboard shortcuts on PC)
 - [ ] "This or that" pairwise choices, every fifth card in the queue
 - [ ] Quick-rate list after a Steam import
@@ -39,17 +42,16 @@ The full reasoning is in the [design note](https://claude.ai/artifact/TGfN3tipte
 - [ ] Bayesian weights with the player's stated weights as the prior; ordinal model for bands
 - [ ] Plays-unlike penalty (similarity to games rated 3 or lower)
 
-**Gate:** 90% of predictions within one band, on games the model has not seen.
+**Gate:** 85% exact band on games the model has not seen (leave-one-out), and the average error in rating points going down. The old gate, 90% within one band, already passed at 100% with the sheet's model, so it measured nothing.
 
 ## Phase 4 · Sharing
 
-- [ ] Onboarding quiz so a new player gets useful picks before rating anything
 - [ ] Factor packs (the owner's set as "Dark fantasy RPG" first)
 - [ ] Personal hard lines per player
 - [ ] Profile export and import (also how data moves between PC and phone)
 - [ ] Co-op match: two profiles ranked by the lower of the two scores
 
-**Gate:** a new player gets useful picks within 10 minutes.
+**Gate:** a new player gets useful picks within 10 minutes (onboarding, built in phase 3, is what this gate measures).
 
 ## Phase 5 · Later
 
@@ -81,3 +83,4 @@ Ideas raised while building. Each gets a design note before any code.
 | Visual direction: Verdant                                        | [0006](decisions/0006-visual-direction.md)                |
 | Data model: factor records, shared catalog, local profile        | [0007](decisions/0007-data-model.md)                      |
 | Factor variants, scored by the best option a game offers         | [0008](decisions/0008-factor-variants.md)                 |
+| Scoring engine: steps in order, fitted rating line, parity first | [0009](decisions/0009-scoring-engine.md)                  |

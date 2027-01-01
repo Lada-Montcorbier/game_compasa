@@ -1,0 +1,19 @@
+{
+  "name": "@game-compass/engine",
+  "private": true,
+  "description": "Predicts how much a player will like each game: learns from their ratings and scores the catalog, on their own device.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@game-compass/model": "workspace:*"
+  },
+  "devDependencies": {
+    "@game-compass/sheet-data": "workspace:*"
+  }
+}

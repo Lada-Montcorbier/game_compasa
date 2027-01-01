@@ -1,0 +1,5 @@
+// Why this file exists: checks this package with the shared strict settings.
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["src/**/*.ts"]
+}
