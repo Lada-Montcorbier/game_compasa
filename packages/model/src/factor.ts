@@ -1,7 +1,7 @@
 // Why this file exists: a factor is one reason a player may like or dislike a game. Factors are
 // records, not code, so a new category is a new record and nothing else changes.
 import { z } from 'zod';
-import { factorIdSchema, idSchema } from './ids.ts';
+import { factorIdSchema, hasNoRepeats, idSchema } from './ids.ts';
 
 /**
  * How a factor pushes a score. A hard minus also counts towards the "dealbreaker combo" rule.
@@ -18,8 +18,15 @@ export type FactorKind = z.infer<typeof factorKindSchema>;
 export const valueScopeSchema = z.enum(['shared', 'personal']);
 export type ValueScope = z.infer<typeof valueScopeSchema>;
 
-/** Who defined the factor. Player-made factors live in that player's profile. */
-export const factorOwnerSchema = z.enum(['built-in', 'player']);
+/**
+ * An option inside a factor that some players care about and others don't, e.g. which sex a
+ * custom character can be. A player who weights no variant is scored on the factor alone.
+ */
+export const variantSchema = z.strictObject({
+  id: idSchema,
+  name: z.string().min(1).max(40),
+});
+export type Variant = z.infer<typeof variantSchema>;
 
 export const factorSchema = z.strictObject({
   id: factorIdSchema,
@@ -29,7 +36,14 @@ export const factorSchema = z.strictObject({
   /** Free tags used by moods and filters, e.g. `survival`, `story`, `tactics`. */
   groups: z.array(idSchema).max(8),
   valueScope: valueScopeSchema,
-  owner: factorOwnerSchema,
+  variants: z
+    .array(variantSchema)
+    .min(2)
+    .max(8)
+    .refine((variants) => hasNoRepeats(variants.map((v) => v.id)), {
+      error: 'Variant ids must not repeat',
+    })
+    .optional(),
 });
 export type Factor = z.infer<typeof factorSchema>;
 
