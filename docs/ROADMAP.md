@@ -7,9 +7,9 @@ The full reasoning is in the [design note](https://claude.ai/artifact/TGfN3tipte
 ## Phase 1 · Foundation
 
 - [x] Repo foundation: rules, docs, tooling, CI, Verdant design tokens (#1)
-- [ ] Data model and factor registry: factors as records (kind, groups, value scope, owner), game values as 0–3 levels with source and confidence, player hard lines, versioned profile _(this PR)_
+- [ ] Data model and factor registry: factors as records (kind, groups, value scope, owner), game values as 0–3 levels with source and confidence, player hard lines, versioned profile (#2)
 - [ ] Engine package ported from the Game compass sheet: hard lines and vetoes, weighted taste model, interacting rules (exceptional, survival lens, aesthetic match, dealbreaker combo), plays-like similarity, mood, variety, early-access and unreleased ranges
-- [ ] Import of the sheet's 50 rated games and 39 candidates as the first data and regression suite
+- [ ] Import of the sheet's 50 rated games and 39 candidates as the first data and regression suite _(this PR)_
 - [ ] Honest accuracy check: leave-one-out, reporting exact-band hits, within-one-band hits and average error in rating points
 
 **Gate:** the engine reproduces the sheet's scores, and its honest accuracy is known.
@@ -56,6 +56,16 @@ The full reasoning is in the [design note](https://claude.ai/artifact/TGfN3tipte
 - [ ] People-like-you signal, once enough players opt in
 - [ ] Accounts and sync between devices
 - [ ] Native phone apps, only if people ask for them
+
+## Proposed, not yet approved
+
+Ideas raised while building. Each gets a design note before any code.
+
+- [ ] **Verdict-only games as training data:** the sheet's Played tab has 184 games with a verdict but no factor levels. Once automatic levels exist (phase 2), they become band-level training examples, nearly four times today's 50. Tied to: automatic factor values, Bayesian weights.
+- [ ] **Unknown vs absent levels:** a level of 0 means "checked, not there"; a missing level should mean "nobody checked". Needed before tags fill levels automatically. Tied to: automatic factor values, score ranges.
+- [ ] **Co-op verdicts:** the sheet's Co-op tab (15 games) as seed data for co-op match. Tied to: co-op match.
+- [ ] **Calibration in the accuracy check:** show predicted against actual ratings per band, so "82%" can't hide a model that is always too kind. Tied to: accuracy check.
+- [ ] **Recent ratings count more:** taste drifts; a gentle time decay in learning. Only worth it once ratings carry real dates (imported ones share one date). Tied to: Bayesian weights.
 
 ## Decided
 

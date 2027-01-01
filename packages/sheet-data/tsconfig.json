@@ -1,0 +1,9 @@
+// Why this file exists: checks this package with the shared strict settings, and lets it import
+// its two JSON data files.
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "resolveJsonModule": true
+  },
+  "include": ["src/**/*.ts"]
+}
