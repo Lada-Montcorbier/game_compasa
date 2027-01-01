@@ -1,5 +1,6 @@
 // Why this file exists: every package extends these compiler settings, so "strict TypeScript,
 // no unchecked index access" (rule 14) is the same everywhere and can't drift per package.
+// Nothing is compiled by tsc: Vite and Vitest run the sources, so imports name the real .ts file.
 {
   "compilerOptions": {
     "target": "ES2023",
@@ -14,6 +15,7 @@
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
-    "noEmit": true
+    "noEmit": true,
+    "allowImportingTsExtensions": true
   }
 }
