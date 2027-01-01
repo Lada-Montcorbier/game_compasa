@@ -2,6 +2,7 @@
 // game is predicted by an engine that learned without its rating (leave-one-out), so no game
 // grades its own prediction. CI, the settings comparison and, later, the app all use this.
 import {
+  effectiveRuleSettings,
   resolveRuleSettings,
   type Catalog,
   type Factor,
@@ -39,17 +40,18 @@ export interface AccuracyReport {
 const bandOrder: readonly Band[] = ['disliked', 'mixed', 'liked', 'loved'];
 
 /**
- * Leave-one-out over every rated game. `settings` replaces the profile's own rule settings, so
- * the comparison can try alternatives without editing a profile.
+ * Leave-one-out over every rated game. `settings`, when given, replaces every setting the
+ * profile would use, so the comparison and self-tuning can try alternatives without editing it.
  */
 export function leaveOneOut(
   catalog: Catalog,
   profile: Profile,
   factors: readonly Factor[],
   ruleFactors: RuleFactors,
-  settings: RuleSettingOverrides = profile.ruleSettings,
+  settings?: RuleSettingOverrides,
 ): AccuracyReport {
-  const resolved = resolveRuleSettings(settings);
+  const resolved =
+    settings === undefined ? effectiveRuleSettings(profile) : resolveRuleSettings(settings);
   const levels = levelsByGame(catalog, profile, factors);
   const predictions: Prediction[] = [];
   let ruledOut = 0;

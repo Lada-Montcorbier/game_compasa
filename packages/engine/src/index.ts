@@ -8,5 +8,6 @@ export * from './rating.ts';
 export * from './score-catalog.ts';
 export * from './score-game.ts';
 export * from './score-types.ts';
+export * from './self-tuning.ts';
 export * from './similarity.ts';
 export * from './weights.ts';

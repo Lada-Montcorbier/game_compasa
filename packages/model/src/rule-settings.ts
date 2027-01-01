@@ -42,7 +42,7 @@ export const ruleSettingDefinitions = {
    */
   ratingsForEvenShare: { kind: 'number', default: 50, min: 1, max: 10000 },
   /** Above 0, so learning always has a single answer. */
-  learningCaution: { kind: 'number', default: 3, min: 0.1, max: 20 },
+  learningCaution: { kind: 'number', default: 3, min: 0.1, max: 100 },
   /** Turns a learned effect in rating points into score points. */
   pointsPerRatingPoint: { kind: 'number', default: 12, min: 1, max: 50 },
   /**
