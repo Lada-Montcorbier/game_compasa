@@ -7,4 +7,5 @@ export * from './migrations.ts';
 export * from './profile.ts';
 export * from './references.ts';
 export * from './registry.ts';
+export * from './rule-factors.ts';
 export * from './rule-settings.ts';

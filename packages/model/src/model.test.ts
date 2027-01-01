@@ -12,6 +12,7 @@ import {
   profileSchema,
   ratingValueSchema,
   resolveRuleSettings,
+  ruleFactors,
   ruleSettingDefinitions,
   ruleSettingOverridesSchema,
   type Catalog,
@@ -200,5 +201,25 @@ describe('loading a stored profile', () => {
   it('reports a document with no version as invalid', () => {
     expect(loadProfile({ weights: {} })).toMatchObject({ ok: false, reason: 'invalid' });
     expect(loadProfile('not a profile')).toMatchObject({ ok: false, reason: 'invalid' });
+  });
+});
+
+describe('rule factors', () => {
+  it('name only factors that exist in the built-in list', () => {
+    const ids = new Set<string>(builtInFactors.map((factor) => factor.id));
+    const named = [
+      ...ruleFactors.exceptionalSignals,
+      ruleFactors.exceptionalMarker,
+      ruleFactors.survivalTrigger,
+      ruleFactors.aestheticMatch,
+    ];
+    expect(named.filter((id) => !ids.has(id))).toEqual([]);
+  });
+
+  it('fill a group that holds the sheet’s two story factors', () => {
+    const filled = builtInFactors
+      .filter((factor) => factor.groups.includes(ruleFactors.survivalFillsGroup))
+      .map((factor) => factor.id);
+    expect(filled).toEqual(['grey-choices', 'companions']);
   });
 });
