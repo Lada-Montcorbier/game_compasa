@@ -4,7 +4,11 @@
 import { z } from 'zod';
 import { factorLevelSchema } from './factor.ts';
 import { factorIdSchema, gameIdSchema, idSchema } from './ids.ts';
-import { ruleSettingOverridesSchema } from './rule-settings.ts';
+import {
+  resolveRuleSettings,
+  ruleSettingOverridesSchema,
+  type RuleSettings,
+} from './rule-settings.ts';
 
 /** 1–10 in half points: 20 steps, matching how players already rate (6.5, 7.5). */
 export const ratingValueSchema = z.number().min(1).max(10).multipleOf(0.5);
@@ -52,7 +56,20 @@ export const profileSchema = z
     variantWeights: z.record(factorIdSchema, z.record(idSchema, weightSchema)).optional(),
     /** Factors that rule a game out entirely for this player, whatever else it does well. */
     hardLines: z.array(factorIdSchema),
+    /** Settings the player changed themselves. They always win. */
     ruleSettings: ruleSettingOverridesSchema,
+    /**
+     * Settings the engine chose for itself after a clear win in the accuracy check (decision
+     * 0010). Kept apart so the player's own choices always win and tuning can be reset. Added in
+     * version 1 as optional, so older files load.
+     */
+    tunedSettings: z
+      .strictObject({
+        settings: ruleSettingOverridesSchema,
+        /** How many ratings the win was measured on. */
+        ratingCount: z.number().int().nonnegative(),
+      })
+      .optional(),
     ratings: z.array(ratingSchema),
     overrides: z.array(overrideSchema),
     shelf: z.array(shelfEntrySchema),
@@ -89,4 +106,9 @@ export function emptyProfile(): Profile {
     overrides: [],
     shelf: [],
   };
+}
+
+/** Every rule setting in force: defaults, then what the engine tuned, then the player's own. */
+export function effectiveRuleSettings(profile: Profile): RuleSettings {
+  return resolveRuleSettings({ ...profile.tunedSettings?.settings, ...profile.ruleSettings });
 }

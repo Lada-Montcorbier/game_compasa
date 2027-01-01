@@ -3,7 +3,7 @@
 // never repeat any of it, and turns points into ratings out of 10. Scoring with given weights is
 // its own function, because the accuracy check scores each game with weights learned without it.
 import {
-  resolveRuleSettings,
+  effectiveRuleSettings,
   type Catalog,
   type Factor,
   type GameId,
@@ -38,7 +38,7 @@ export function scoreCatalog(
   ruleFactors: RuleFactors,
   context: ScoreContext = {},
 ): CatalogScores {
-  const settings = resolveRuleSettings(profile.ruleSettings);
+  const settings = effectiveRuleSettings(profile);
   const levels = levelsByGame(catalog, profile, factors);
   const learned = learnWeights(profile, levels, factors, settings);
   const weights = usedWeights(profile, learned, factors, settings);

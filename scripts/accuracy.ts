@@ -1,27 +1,23 @@
 // Why this file exists: `pnpm accuracy` compares engine settings side by side on the owner's
 // sheet, each measured leave-one-out, so a proposed change is judged on numbers in the repo
-// instead of in a one-off notebook. It prints a table and changes nothing.
+// instead of in a one-off notebook. It includes every candidate self-tuning may try. It prints a
+// table and changes nothing.
 import { leaveOneOut } from '../packages/engine/src/index.ts';
 import {
   builtInFactors,
   ruleFactors,
+  tuningCandidates,
   type RuleSettingOverrides,
 } from '../packages/model/src/index.ts';
 import { sheetCatalog, sheetProfile } from '../packages/sheet-data/src/index.ts';
 
-/** The settings worth comparing today; add a row to try an idea. */
+/** The settings as built, every candidate self-tuning may try, and a few ideas beyond them. */
 const candidates: readonly (readonly [string, RuleSettingOverrides])[] = [
   ['As built', {}],
+  ...tuningCandidates.map((c) => [`Tuning: ${c.id}`, c.settings] as const),
   ['Learning barely counts', { ratingsForEvenShare: 10000 }],
-  ['Learning slower (even at 150)', { ratingsForEvenShare: 150 }],
-  ['Learning faster (even at 16)', { ratingsForEvenShare: 16 }],
-  ['Learning caution 10', { learningCaution: 10 }],
-  ['Learning caution 30', { learningCaution: 30 }],
   ['No dealbreaker', { dealbreakerPenalty: 0 }],
-  ['Plays-like bonus 10', { playsLikeBonus: 10 }],
-  ['Plays-like bonus 30', { playsLikeBonus: 30 }],
 ];
-
 const percent = (share: number) => `${(share * 100).toFixed(0)}%`;
 const table = [
   ['Settings', 'Bands right', 'Exact', 'Within one', 'Error'],
