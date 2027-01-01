@@ -43,7 +43,7 @@ describe('leave-one-out', () => {
 
   it('uses the settings it is given instead of the profile’s', () => {
     const statedOnly = leaveOneOut(sheetCatalog, sheetProfile, builtInFactors, ruleFactors, {
-      learnedShare: 0,
+      ratingsForEvenShare: 10000,
     });
     expect(statedOnly.predictions).not.toEqual(report.predictions);
   });

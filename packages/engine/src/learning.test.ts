@@ -13,7 +13,7 @@ import { sheetCatalog, sheetExpected, sheetProfile } from '@game-compass/sheet-d
 import { describe, expect, it } from 'vitest';
 import { levelsByGame, levelStrength } from './game-levels.ts';
 import { learnWeights } from './learning.ts';
-import { blendWeight, usedWeights } from './weights.ts';
+import { blendWeight, learnedShareFor, usedWeights } from './weights.ts';
 
 const settings = resolveRuleSettings(sheetProfile.ruleSettings);
 const sheetLevels = levelsByGame(sheetCatalog, sheetProfile, builtInFactors);
@@ -128,5 +128,28 @@ describe('blendWeight', () => {
   it('lets an unweighted factor take learning either way', () => {
     expect(blendWeight(0, -6, 0.5)).toBe(-3);
     expect(blendWeight(0, 6, 0.5)).toBe(3);
+  });
+});
+
+describe('learnedShareFor', () => {
+  it('grows with ratings: none at first, half at 50, 80% at 200', () => {
+    expect([0, 10, 50, 200].map((n) => learnedShareFor(n, settings))).toEqual([0, 1 / 6, 0.5, 0.8]);
+  });
+
+  it('never lets learning count fully', () => {
+    expect(learnedShareFor(100_000, settings)).toBeLessThan(1);
+  });
+
+  it('keeps a new player close to their own weights', () => {
+    const five = { ...sheetProfile, ratings: sheetProfile.ratings.slice(0, 5) };
+    const fewLearned = learnWeights(five, sheetLevels, builtInFactors, settings);
+    const fewUsed = usedWeights(five, fewLearned, builtInFactors, settings);
+    const drift = (weights: typeof used) =>
+      builtInFactors.reduce(
+        (sum, f) =>
+          sum + Math.abs((weights.factors.get(f.id) ?? 0) - (sheetProfile.weights[f.id] ?? 0)),
+        0,
+      );
+    expect(drift(fewUsed)).toBeLessThan(drift(used));
   });
 });

@@ -35,7 +35,12 @@ export const ruleSettingDefinitions = {
   moodBonus: { kind: 'number', default: 10, min: 0, max: 30 },
   earlyAccessSpread: { kind: 'number', default: 10, min: 0, max: 30 },
   unreleasedSpread: { kind: 'number', default: 20, min: 0, max: 40 },
-  learnedShare: { kind: 'number', default: 0.5, min: 0, max: 1 },
+  /**
+   * How many ratings it takes for learning to count as much as the player's stated weights.
+   * The learned share is ratings ÷ (ratings + this): 50 gives 17% at 10 ratings, 50% at 50 and
+   * 80% at 200 (decision 0010).
+   */
+  ratingsForEvenShare: { kind: 'number', default: 50, min: 1, max: 10000 },
   /** Above 0, so learning always has a single answer. */
   learningCaution: { kind: 'number', default: 3, min: 0.1, max: 20 },
   /** Turns a learned effect in rating points into score points. */

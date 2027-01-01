@@ -1,6 +1,7 @@
 // Why this file exists: the weights scoring actually uses are a blend of what the player said and
-// what their ratings showed. The blend, and the rule that learning may soften a stated weight but
-// never flip it, live here once, for factors and variants alike.
+// what their ratings showed, with learning counting more as ratings pile up. The blend, its share
+// and the rule that learning may soften a stated weight but never flip it live here once, for
+// factors and variants alike.
 import type { Factor, FactorId, Profile, RuleSettings } from '@game-compass/model';
 import type { LearnedWeights } from './learning.ts';
 
@@ -20,13 +21,21 @@ export function blendWeight(stated: number, learned: number, share: number): num
   return (1 - share) * stated + share * kept;
 }
 
+/**
+ * How much learning counts: nothing before the first rating, more with every one, never all.
+ * A player's guess is worth most while there is little evidence against it.
+ */
+export function learnedShareFor(ratingCount: number, settings: RuleSettings): number {
+  return ratingCount / (ratingCount + settings.ratingsForEvenShare);
+}
+
 export function usedWeights(
   profile: Profile,
   learned: LearnedWeights,
   factors: readonly Factor[],
   settings: RuleSettings,
 ): UsedWeights {
-  const share = settings.learnedShare;
+  const share = learnedShareFor(profile.ratings.length, settings);
   const learnedFor = (id: FactorId) => learned.get(id) ?? 0;
 
   const factorWeights = new Map(

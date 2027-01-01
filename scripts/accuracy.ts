@@ -12,9 +12,9 @@ import { sheetCatalog, sheetProfile } from '../packages/sheet-data/src/index.ts'
 /** The settings worth comparing today; add a row to try an idea. */
 const candidates: readonly (readonly [string, RuleSettingOverrides])[] = [
   ['As built', {}],
-  ['Stated weights only', { learnedShare: 0 }],
-  ['Learning counts 25%', { learnedShare: 0.25 }],
-  ['Learning counts 75%', { learnedShare: 0.75 }],
+  ['Learning barely counts', { ratingsForEvenShare: 10000 }],
+  ['Learning slower (even at 150)', { ratingsForEvenShare: 150 }],
+  ['Learning faster (even at 16)', { ratingsForEvenShare: 16 }],
   ['Learning caution 10', { learningCaution: 10 }],
   ['Learning caution 30', { learningCaution: 30 }],
   ['No dealbreaker', { dealbreakerPenalty: 0 }],
