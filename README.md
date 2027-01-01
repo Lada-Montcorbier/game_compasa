@@ -12,7 +12,8 @@ Requires Node 22.12 or newer and pnpm (the version is pinned in `package.json`).
 
 ```sh
 pnpm install
-pnpm check   # format, lint, typecheck and tests, exactly as CI runs them
+pnpm check      # format, lint, typecheck and tests, exactly as CI runs them
+pnpm accuracy   # compare engine settings on the sheet, leave-one-out
 ```
 
 Read [`CLAUDE.md`](CLAUDE.md) before contributing: it holds the rules every change follows.

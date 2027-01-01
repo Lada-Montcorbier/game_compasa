@@ -87,7 +87,10 @@ export function scoreWithWeights(input: WeightedScoring): ReadonlyMap<GameId, Ga
   const vectors = new Map(
     [...levels].map(([gameId, gameLevels]) => [gameId, toVector(gameId, gameLevels, factors)]),
   );
-  const rated = new Set(profile.ratings.map((rating) => rating.gameId));
+  const played = new Set([
+    ...profile.ratings.map((rating) => rating.gameId),
+    ...profile.shelf.filter((entry) => entry.status === 'played').map((entry) => entry.gameId),
+  ]);
   const referencesFor = (gameIds: readonly GameId[]) =>
     gameIds.flatMap((id) => {
       const vector = vectors.get(id);
@@ -116,8 +119,9 @@ export function scoreWithWeights(input: WeightedScoring): ReadonlyMap<GameId, Ga
     const gameLevels = levels.get(game.id);
     if (vector === undefined || gameLevels === undefined) continue;
     const playsLike = mostSimilar(vector, loved);
-    // A game already rated has been played: variety only steers what to play next.
-    const variety = rated.has(game.id) ? undefined : mostSimilar(vector, playing);
+    // A game already played (rated, or shelved as played) isn't steered by variety: it only
+    // helps choose what to play next. The accuracy check hides a rating, not the fact it was played.
+    const variety = played.has(game.id) ? undefined : mostSimilar(vector, playing);
     scores.set(
       game.id,
       scoreGame(

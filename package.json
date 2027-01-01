@@ -14,7 +14,8 @@
     "lint": "eslint . && stylelint \"**/*.css\"",
     "typecheck": "tsc -p tsconfig.json && pnpm -r --if-present typecheck",
     "test": "vitest run --coverage",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test"
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
+    "accuracy": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/accuracy.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
