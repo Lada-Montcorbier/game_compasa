@@ -4,6 +4,7 @@ export * from './accuracy.ts';
 export * from './game-levels.ts';
 export * from './learning.ts';
 export * from './linear-solve.ts';
+export * from './miss-reasons.ts';
 export * from './rating.ts';
 export * from './score-catalog.ts';
 export * from './score-game.ts';

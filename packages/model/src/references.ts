@@ -74,6 +74,10 @@ export function findProfileProblems(
   }
   for (const [index, rating] of profile.ratings.entries()) {
     checkGame(`ratings.${String(index)}`, rating.gameId);
+    for (const reason of rating.reasons ?? []) {
+      if (reason.kind === 'factor')
+        checkFactor(`ratings.${String(index)}.reasons`, reason.factorId);
+    }
   }
   for (const [index, entry] of profile.shelf.entries()) {
     checkGame(`shelf.${String(index)}`, entry.gameId);

@@ -21,8 +21,8 @@ The full reasoning is in the [design note](https://claude.ai/artifact/TGfN3tipte
 Design note: https://claude.ai/artifact/WieaHwCpmLYggBqcN8e4Ko. No AI; everything on the player's device; each step kept only if the accuracy check improves.
 
 - [x] Learning grows with ratings: learned share = ratings ÷ (ratings + 50), so 50% at 50 ratings (#9)
-- [ ] Careful self-tuning: from 30 ratings, switch a setting only on a win of 3+ games and 5% of rated games, with average error no worse _(this PR)_
-- [ ] Miss reasons in the model and engine: reason chips on a rating; a factor's chip corrects that game's level; other chips counted into factor suggestions (the prompt comes with the rating queue)
+- [x] Careful self-tuning: from 30 ratings, switch a setting only on a win of 3+ games and 5% of rated games, with average error no worse (#10)
+- [ ] Miss reasons in the model and engine: reason chips on a rating; a factor's chip corrects that game's level; other chips counted into factor suggestions (the prompt comes with the rating queue) _(this PR)_
 - [ ] Two new factors, Falls off late and Bugs / jank, with levels proposed for the owner to check, kept only if they help
 - [ ] Smart question order for the rating queue and onboarding: band edges, wide ranges, unfamiliar factor mixes first
 - [ ] Newer ratings count a little more, once ratings carry real dates
