@@ -11,10 +11,21 @@ The full reasoning is in the [design note](https://claude.ai/artifact/TGfN3tipte
 - [x] Factor variants: sub-options players can weight or ignore, starting with Custom character (female, male) and Fixed protagonist (female lead, male lead) (#4)
 - [x] Engine design note, approved 2027-01-01: small steps in a fixed order, a rating line fitted to each player, parity with the sheet first
 - [x] Engine learning: ridge regression, blended weights, coverage floors (#5)
-- [ ] Engine scoring in points, matching the sheet on all 88 games (#6)
-- [ ] Turning points into a 1–10 rating, band and range: the average of the sheet's anchor line and a line matched to the player's spread _(this PR)_
+- [x] Engine scoring in points, matching the sheet on all 88 games (#6)
+- [x] Turning points into a 1–10 rating, band and range: the average of the sheet's anchor line and a line matched to the player's spread (#7)
 - [x] Import of the sheet's 50 rated games and 39 candidates as the first data and regression suite (#3)
-- [ ] Honest accuracy check: leave-one-out, reporting exact-band hits, within-one-band hits and average error in rating points
+- [ ] Honest accuracy check: leave-one-out, reporting exact-band hits, within-one-band hits and average error in rating points; an accuracy floor in CI and `pnpm accuracy` comparing settings _(this PR)_
+
+### An engine that gets more accurate over time (approved 2027-01-01)
+
+Design note: https://claude.ai/artifact/WieaHwCpmLYggBqcN8e4Ko. No AI; everything on the player's device; each step kept only if the accuracy check improves.
+
+- [ ] Learning grows with ratings: learned share = ratings ÷ (ratings + 50), so 50% at 50 ratings
+- [ ] Careful self-tuning: from 30 ratings, switch a setting only on a win of 3+ games and 5% of rated games, with average error no worse
+- [ ] Miss reasons in the model and engine: reason chips on a rating; a factor's chip corrects that game's level; other chips counted into factor suggestions (the prompt comes with the rating queue)
+- [ ] Two new factors, Falls off late and Bugs / jank, with levels proposed for the owner to check, kept only if they help
+- [ ] Smart question order for the rating queue and onboarding: band edges, wide ranges, unfamiliar factor mixes first
+- [ ] Newer ratings count a little more, once ratings carry real dates
 
 **Gate:** the engine reproduces the sheet's scores, and its honest accuracy is known.
 

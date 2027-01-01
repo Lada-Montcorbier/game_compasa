@@ -1,9 +1,10 @@
-// Why this file exists: covers the root config files written in TypeScript, so they are
-// typechecked and linted like the packages are.
+// Why this file exists: covers the root config files and scripts written in TypeScript, so
+// they are typechecked and linted like the packages are.
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "types": ["node"]
+    "types": ["node"],
+    "resolveJsonModule": true
   },
-  "include": ["vitest.config.ts"]
+  "include": ["vitest.config.ts", "scripts/**/*.ts"]
 }
