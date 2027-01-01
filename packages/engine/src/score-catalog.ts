@@ -1,7 +1,7 @@
 // Why this file exists: the one entry point that scores a whole catalog for one player. It works
 // out levels, learns weights and finds similar games once, then scores each game, so the screens
-// never repeat any of it. Scoring with given weights is its own function, because the accuracy
-// check scores each game with weights learned without it.
+// never repeat any of it, and turns points into ratings out of 10. Scoring with given weights is
+// its own function, because the accuracy check scores each game with weights learned without it.
 import {
   resolveRuleSettings,
   type Catalog,
@@ -14,6 +14,7 @@ import {
 } from '@game-compass/model';
 import { levelsByGame, type GameLevels } from './game-levels.ts';
 import { learnWeights, type LearnedWeights } from './learning.ts';
+import { fitRatingScale, rate, type Rating, type RatingScale } from './rating.ts';
 import { scoreGame } from './score-game.ts';
 import type { GameScore, ScoreContext } from './score-types.ts';
 import { mostSimilar, toVector } from './similarity.ts';
@@ -21,6 +22,9 @@ import { usedWeights, type UsedWeights } from './weights.ts';
 
 export interface CatalogScores {
   readonly scores: ReadonlyMap<GameId, GameScore>;
+  /** Every game that wasn't ruled out, as a rating out of 10. */
+  readonly ratings: ReadonlyMap<GameId, Rating>;
+  readonly scale: RatingScale;
   readonly learned: LearnedWeights;
   readonly weights: UsedWeights;
   readonly settings: RuleSettings;
@@ -48,7 +52,20 @@ export function scoreCatalog(
     settings,
     context,
   });
-  return { scores, learned, weights, settings };
+  const scale = fitRatingScale(
+    profile.ratings.flatMap((rating) => {
+      const score = scores.get(rating.gameId);
+      return score?.kind === 'scored' ? [{ points: score.points, rating: rating.rating }] : [];
+    }),
+  );
+  const ratings = new Map(
+    [...scores.values()].flatMap((score) =>
+      score.kind === 'scored'
+        ? [[score.gameId, rate(score.points, score.spread, scale, settings)] as const]
+        : [],
+    ),
+  );
+  return { scores, ratings, scale, learned, weights, settings };
 }
 
 export interface WeightedScoring {

@@ -16,10 +16,20 @@ Decided 2027-01-01. Design note: [scoring engine](https://claude.ai/artifact/NPY
 - **Hard lines rule a game out** with the factor named, instead of a −100 score.
 - **Variants:** a factor counts with the best weight among the variants the game offers.
 - **Learning:** the sheet's ridge regression with its own small solver (no maths library), blended 50/50 with stated weights; learning may soften a stated weight but never flip its sign, for variants too.
-- **Rating:** a least-squares line from points to each player's ratings, rounded to half points and clamped to 1–10; the fixed conversion below 10 ratings.
+- **Rating:** first decided as a least-squares line; revised below.
 - **Built in two PRs:** learning, then scoring.
 - **The phase 3 gate changes** to 85% exact band, leave-one-out, plus the average error going down.
 
-**Under review (2027-01-01).** Built against the sheet, the least-squares line pulls predictions towards the average: on the 49 rated games that aren't ruled out it hits 36 bands, against 41 for straight lines through the sheet's thresholds (68 → 8, 20 → 6, 12 → 4), though its average error is lower (0.74 against 0.94 rating points). The rating step waits for the owner's choice; scoring in points is built.
+**Rating, revised (2027-01-01).** Built against the sheet, the least-squares line pulled predictions towards the average. Seven ways of turning points into a rating were measured leave-one-out on the 49 rated games that aren't ruled out, with bands taken from the shown half-point rating:
 
-**Consequences.** The sheet's learned weights and scores become expected results in `packages/sheet-data`. The points thresholds (68 / 20 / 12) go away once the rating line exists; bands stay 8 / 6 / 4 on the 1–10 scale.
+| Conversion                                                          | Band hits       | Average error |
+| ------------------------------------------------------------------- | --------------- | ------------- |
+| **Average of the anchor line and the spread-matched line**          | **36/49 (73%)** | **0.90**      |
+| Straight lines through the sheet's anchors (68 → 8, 20 → 6, 12 → 4) | 36/49 (73%)     | 1.00          |
+| Line matched to the spread of the player's ratings                  | 33/49 (67%)     | 0.90          |
+| Least-squares line (the first choice)                               | 33/49 (67%)     | 0.85          |
+| Isotonic curve; thresholds fitted per player; rank matching         | 32/49 (65%)     | 0.85–1.16     |
+
+The average is chosen: tied on bands with the anchors, closer on the number, and half of it adapts to each player. Below 10 ratings the anchor line is used alone. The anchors are rule settings. A difference of one to three games out of 49 is close to noise; larger gains have to come from the points, not the conversion.
+
+**Consequences.** The sheet's learned weights and scores become expected results in `packages/sheet-data`. The points thresholds (68 / 20 / 12) stay, as the anchors of the rating; bands are 8 / 6 / 4 on the 1–10 scale, taken from the shown rating.

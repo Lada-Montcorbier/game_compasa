@@ -40,6 +40,13 @@ export const ruleSettingDefinitions = {
   learningCaution: { kind: 'number', default: 3, min: 0.1, max: 20 },
   /** Turns a learned effect in rating points into score points. */
   pointsPerRatingPoint: { kind: 'number', default: 12, min: 1, max: 50 },
+  /**
+   * Where the sheet's bands started, in score points. Turning points into a rating uses them as
+   * anchors: these points land on lovedFrom, likedFrom and mixedFrom.
+   */
+  lovedFromPoints: { kind: 'number', default: 68, min: -200, max: 300 },
+  likedFromPoints: { kind: 'number', default: 20, min: -200, max: 300 },
+  mixedFromPoints: { kind: 'number', default: 12, min: -200, max: 300 },
   lovedFrom: { kind: 'number', default: 8, min: 1, max: 10 },
   likedFrom: { kind: 'number', default: 6, min: 1, max: 10 },
   mixedFrom: { kind: 'number', default: 4, min: 1, max: 10 },
@@ -78,6 +85,12 @@ export const ruleSettingOverridesSchema = z
     const merged = resolveRuleSettings(overrides);
     if (!(merged.lovedFrom > merged.likedFrom && merged.likedFrom > merged.mixedFrom)) {
       ctx.addIssue({ code: 'custom', message: 'Bands must run loved > liked > mixed' });
+    }
+    if (!(
+      merged.lovedFromPoints > merged.likedFromPoints &&
+      merged.likedFromPoints > merged.mixedFromPoints
+    )) {
+      ctx.addIssue({ code: 'custom', message: 'Band points must run loved > liked > mixed' });
     }
   });
 

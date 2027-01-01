@@ -178,6 +178,8 @@ describe('rule settings', () => {
   it('refuses bands that overlap', () => {
     expect(ruleSettingOverridesSchema.safeParse({ likedFrom: 8 }).success).toBe(false);
     expect(ruleSettingOverridesSchema.safeParse({ likedFrom: 7 }).success).toBe(true);
+    expect(ruleSettingOverridesSchema.safeParse({ likedFromPoints: 70 }).success).toBe(false);
+    expect(ruleSettingOverridesSchema.safeParse({ likedFromPoints: 30 }).success).toBe(true);
   });
 
   it('refuses a setting that does not exist', () => {

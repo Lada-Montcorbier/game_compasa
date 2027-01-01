@@ -11,8 +11,8 @@ The full reasoning is in the [design note](https://claude.ai/artifact/TGfN3tipte
 - [x] Factor variants: sub-options players can weight or ignore, starting with Custom character (female, male) and Fixed protagonist (female lead, male lead) (#4)
 - [x] Engine design note, approved 2027-01-01: small steps in a fixed order, a rating line fitted to each player, parity with the sheet first
 - [x] Engine learning: ridge regression, blended weights, coverage floors (#5)
-- [ ] Engine scoring in points, matching the sheet on all 88 games _(this PR)_
-- [ ] Turning points into a 1–10 rating and band (option being decided: a fitted line drops band hits from 41/49 to 36/49)
+- [ ] Engine scoring in points, matching the sheet on all 88 games (#6)
+- [ ] Turning points into a 1–10 rating, band and range: the average of the sheet's anchor line and a line matched to the player's spread _(this PR)_
 - [x] Import of the sheet's 50 rated games and 39 candidates as the first data and regression suite (#3)
 - [ ] Honest accuracy check: leave-one-out, reporting exact-band hits, within-one-band hits and average error in rating points
 
