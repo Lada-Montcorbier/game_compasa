@@ -18,4 +18,6 @@ Decided 2027-01-01. Design note: [learning over time](https://claude.ai/artifact
 - **Newer ratings count a little more,** once ratings carry real dates.
 - No AI, no server: everything runs on the player's device.
 
+**Replaces a setting.** The fixed `learnedShare` setting is gone, replaced by `ratingsForEvenShare` (50). No saved profile used it yet; after release, a change like this would need a migration step.
+
 **Consequences.** Six PRs in that order, each measured by the first. No step promises a number; the 85% goal depends most on more rated games and better levels.
