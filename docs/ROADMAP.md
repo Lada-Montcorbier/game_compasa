@@ -44,7 +44,7 @@ The full reasoning is in the [design note](https://claude.ai/artifact/TGfN3tipte
 
 - [ ] Onboarding quiz so a new player gets useful picks before rating anything
 - [ ] Factor packs (the owner's set as "Dark fantasy RPG" first)
-- [ ] Custom factors and personal hard lines per player
+- [ ] Personal hard lines per player
 - [ ] Profile export and import (also how data moves between PC and phone)
 - [ ] Co-op match: two profiles ranked by the lower of the two scores
 
@@ -52,6 +52,7 @@ The full reasoning is in the [design note](https://claude.ai/artifact/TGfN3tipte
 
 ## Phase 5 · Later
 
+- [ ] Custom factors made by players, once AI tags can fill their levels (until then an empty factor adds noise, not accuracy)
 - [ ] AI-assisted tags for factors tags miss (mental illness themes, player-sexual romances, depressing tone), only if priced reasonably: a price per 1,000 games and a monthly cap approved first
 - [ ] People-like-you signal, once enough players opt in
 - [ ] Accounts and sync between devices
@@ -60,6 +61,8 @@ The full reasoning is in the [design note](https://claude.ai/artifact/TGfN3tipte
 ## Proposed, not yet approved
 
 Ideas raised while building. Each gets a design note before any code.
+
+- [ ] **Factor variants** (owner's request): sub-options under a factor that players can weight or ignore, starting with Custom character (female, male) and Fixed protagonist (female lead, male lead). Design note: https://claude.ai/artifact/8gMbXxme5WavpJqoS8z8Ma. Tied to: data model, sheet import, engine port, onboarding quiz, factor packs.
 
 - [ ] **Verdict-only games as training data:** the sheet's Played tab has 184 games with a verdict but no factor levels. Once automatic levels exist (phase 2), they become band-level training examples, nearly four times today's 50. Tied to: automatic factor values, Bayesian weights.
 - [ ] **Unknown vs absent levels:** a level of 0 means "checked, not there"; a missing level should mean "nobody checked". Needed before tags fill levels automatically. Tied to: automatic factor values, score ranges.
