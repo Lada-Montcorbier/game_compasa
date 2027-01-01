@@ -43,7 +43,7 @@ export const currentProfileVersion = 1;
 export const profileSchema = z
   .strictObject({
     schemaVersion: z.literal(currentProfileVersion),
-    /** How much each factor matters to this player. A factor with no weight has no effect. */
+    /** How much each factor matters to this player. A factor with no weight starts at 0. */
     weights: z.record(factorIdSchema, weightSchema),
     /**
      * Weights for single variants, e.g. a female custom character +15, a male one 0. A variant

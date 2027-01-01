@@ -36,7 +36,10 @@ export const ruleSettingDefinitions = {
   earlyAccessSpread: { kind: 'number', default: 10, min: 0, max: 30 },
   unreleasedSpread: { kind: 'number', default: 20, min: 0, max: 40 },
   learnedShare: { kind: 'number', default: 0.5, min: 0, max: 1 },
-  learningCaution: { kind: 'number', default: 3, min: 0, max: 20 },
+  /** Above 0, so learning always has a single answer. */
+  learningCaution: { kind: 'number', default: 3, min: 0.1, max: 20 },
+  /** Turns a learned effect in rating points into score points. */
+  pointsPerRatingPoint: { kind: 'number', default: 12, min: 1, max: 50 },
   lovedFrom: { kind: 'number', default: 8, min: 1, max: 10 },
   likedFrom: { kind: 'number', default: 6, min: 1, max: 10 },
   mixedFrom: { kind: 'number', default: 4, min: 1, max: 10 },
@@ -57,20 +60,26 @@ function schemaFor(definition: SettingDefinition): z.ZodType<number | boolean> {
 
 const settingIds = Object.keys(ruleSettingDefinitions) as RuleSettingId[];
 
-/** What a profile stores: only the settings the player changed. */
+/** Only the settings the player changed; an absent one means "use the default". */
+export type RuleSettingOverrides = { [Id in RuleSettingId]?: RuleSettings[Id] | undefined };
+
+/**
+ * The shape is built from the definitions, so TypeScript can't see it per key. `schemaFor` gives
+ * a switch a boolean check and a number a range check, which is exactly `RuleSettings[Id]`.
+ */
+const overrideShape = Object.fromEntries(
+  settingIds.map((id) => [id, schemaFor(ruleSettingDefinitions[id]).optional()]),
+) as { [Id in RuleSettingId]: z.ZodOptional<z.ZodType<RuleSettings[Id]>> };
+
+/** What a profile stores. */
 export const ruleSettingOverridesSchema = z
-  .strictObject(
-    Object.fromEntries(
-      settingIds.map((id) => [id, schemaFor(ruleSettingDefinitions[id]).optional()]),
-    ) as Record<RuleSettingId, z.ZodOptional<z.ZodType<number | boolean>>>,
-  )
+  .strictObject(overrideShape)
   .superRefine((overrides, ctx) => {
-    const merged = resolveRuleSettings(overrides as Partial<RuleSettings>);
+    const merged = resolveRuleSettings(overrides);
     if (!(merged.lovedFrom > merged.likedFrom && merged.likedFrom > merged.mixedFrom)) {
       ctx.addIssue({ code: 'custom', message: 'Bands must run loved > liked > mixed' });
     }
   });
-export type RuleSettingOverrides = Partial<RuleSettings>;
 
 /** Every setting, taking the player's value where they set one and the default elsewhere. */
 export function resolveRuleSettings(overrides: RuleSettingOverrides): RuleSettings {
