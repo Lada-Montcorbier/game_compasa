@@ -1,0 +1,16 @@
+{
+  "name": "@game-compass/sheet-data",
+  "private": true,
+  "description": "The owner's Game compass sheet converted once into the model's shapes: 88 games, their factor levels and her profile. The first data the engine runs on, and its regression suite.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@game-compass/model": "workspace:*"
+  }
+}

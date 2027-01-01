@@ -3,3 +3,6 @@ pnpm-lock.yaml
 node_modules/
 dist/
 coverage/
+
+# Data files written one record per line, so a diff shows one game or rating per changed line.
+packages/sheet-data/src/*.json
