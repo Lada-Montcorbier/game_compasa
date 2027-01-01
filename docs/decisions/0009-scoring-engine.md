@@ -20,4 +20,6 @@ Decided 2027-01-01. Design note: [scoring engine](https://claude.ai/artifact/NPY
 - **Built in two PRs:** learning, then scoring.
 - **The phase 3 gate changes** to 85% exact band, leave-one-out, plus the average error going down.
 
+**Under review (2027-01-01).** Built against the sheet, the least-squares line pulls predictions towards the average: on the 49 rated games that aren't ruled out it hits 36 bands, against 41 for straight lines through the sheet's thresholds (68 → 8, 20 → 6, 12 → 4), though its average error is lower (0.74 against 0.94 rating points). The rating step waits for the owner's choice; scoring in points is built.
+
 **Consequences.** The sheet's learned weights and scores become expected results in `packages/sheet-data`. The points thresholds (68 / 20 / 12) go away once the rating line exists; bands stay 8 / 6 / 4 on the 1–10 scale.

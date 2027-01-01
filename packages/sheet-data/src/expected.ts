@@ -1,6 +1,6 @@
 // Why this file exists: what the sheet itself computed, kept as the engine's expected results so
 // "the engine reproduces the sheet" is a test, not a claim. Numbers only, no notes.
-import { factorIdSchema } from '@game-compass/model';
+import { factorIdSchema, gameIdSchema } from '@game-compass/model';
 import { z } from 'zod';
 import expectedJson from './expected.json' with { type: 'json' };
 
@@ -8,6 +8,16 @@ const expectedSchema = z.strictObject({
   /** Per factor: the sheet's learned weight and the blended weight it scored with. */
   weights: z.array(
     z.strictObject({ factorId: factorIdSchema, learned: z.number(), used: z.number() }),
+  ),
+  /**
+   * Per game: the sheet's score in points, or `ruled-out` where the sheet gave its −100 veto.
+   * Clair Obscur appears once, with its score as a rated game.
+   */
+  scores: z.array(
+    z.strictObject({
+      gameId: gameIdSchema,
+      points: z.union([z.number(), z.literal('ruled-out')]),
+    }),
   ),
 });
 

@@ -10,8 +10,9 @@ The full reasoning is in the [design note](https://claude.ai/artifact/TGfN3tipte
 - [x] Data model and factor registry: factors as records (kind, groups, value scope, owner), game values as 0–3 levels with source and confidence, player hard lines, versioned profile (#2)
 - [x] Factor variants: sub-options players can weight or ignore, starting with Custom character (female, male) and Fixed protagonist (female lead, male lead) (#4)
 - [x] Engine design note, approved 2027-01-01: small steps in a fixed order, a rating line fitted to each player, parity with the sheet first
-- [ ] Engine learning: ridge regression, blended weights, coverage floors _(this PR)_
-- [ ] Engine scoring ported from the Game compass sheet: hard lines and vetoes, weighted taste model, interacting rules (exceptional, survival lens, aesthetic match, dealbreaker combo), plays-like similarity, mood, variety, early-access and unreleased ranges
+- [x] Engine learning: ridge regression, blended weights, coverage floors (#5)
+- [ ] Engine scoring in points, matching the sheet on all 88 games _(this PR)_
+- [ ] Turning points into a 1–10 rating and band (option being decided: a fitted line drops band hits from 41/49 to 36/49)
 - [x] Import of the sheet's 50 rated games and 39 candidates as the first data and regression suite (#3)
 - [ ] Honest accuracy check: leave-one-out, reporting exact-band hits, within-one-band hits and average error in rating points
 

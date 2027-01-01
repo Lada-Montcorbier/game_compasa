@@ -1,0 +1,125 @@
+// Why this file exists: the one entry point that scores a whole catalog for one player. It works
+// out levels, learns weights and finds similar games once, then scores each game, so the screens
+// never repeat any of it. Scoring with given weights is its own function, because the accuracy
+// check scores each game with weights learned without it.
+import {
+  resolveRuleSettings,
+  type Catalog,
+  type Factor,
+  type GameId,
+  type Profile,
+  type ReleaseStatus,
+  type RuleFactors,
+  type RuleSettings,
+} from '@game-compass/model';
+import { levelsByGame, type GameLevels } from './game-levels.ts';
+import { learnWeights, type LearnedWeights } from './learning.ts';
+import { scoreGame } from './score-game.ts';
+import type { GameScore, ScoreContext } from './score-types.ts';
+import { mostSimilar, toVector } from './similarity.ts';
+import { usedWeights, type UsedWeights } from './weights.ts';
+
+export interface CatalogScores {
+  readonly scores: ReadonlyMap<GameId, GameScore>;
+  readonly learned: LearnedWeights;
+  readonly weights: UsedWeights;
+  readonly settings: RuleSettings;
+}
+
+/** Learns from the player's ratings, then scores every game in the catalog. */
+export function scoreCatalog(
+  catalog: Catalog,
+  profile: Profile,
+  factors: readonly Factor[],
+  ruleFactors: RuleFactors,
+  context: ScoreContext = {},
+): CatalogScores {
+  const settings = resolveRuleSettings(profile.ruleSettings);
+  const levels = levelsByGame(catalog, profile, factors);
+  const learned = learnWeights(profile, levels, factors, settings);
+  const weights = usedWeights(profile, learned, factors, settings);
+  const scores = scoreWithWeights({
+    catalog,
+    profile,
+    factors,
+    ruleFactors,
+    levels,
+    weights,
+    settings,
+    context,
+  });
+  return { scores, learned, weights, settings };
+}
+
+export interface WeightedScoring {
+  readonly catalog: Catalog;
+  readonly profile: Profile;
+  readonly factors: readonly Factor[];
+  readonly ruleFactors: RuleFactors;
+  readonly levels: ReadonlyMap<GameId, GameLevels>;
+  readonly weights: UsedWeights;
+  readonly settings: RuleSettings;
+  readonly context?: ScoreContext;
+  /** Score only these games; every game when left out. */
+  readonly only?: ReadonlySet<GameId>;
+}
+
+/** Scores games with weights already decided, finding each game's most similar references. */
+export function scoreWithWeights(input: WeightedScoring): ReadonlyMap<GameId, GameScore> {
+  const { catalog, profile, factors, levels, settings } = input;
+  const vectors = new Map(
+    [...levels].map(([gameId, gameLevels]) => [gameId, toVector(gameId, gameLevels, factors)]),
+  );
+  const rated = new Set(profile.ratings.map((rating) => rating.gameId));
+  const referencesFor = (gameIds: readonly GameId[]) =>
+    gameIds.flatMap((id) => {
+      const vector = vectors.get(id);
+      return vector === undefined ? [] : [vector];
+    });
+  const loved = referencesFor(
+    profile.ratings.filter((r) => r.rating >= settings.lovedFrom).map((r) => r.gameId),
+  );
+  const playing = referencesFor(
+    profile.shelf.filter((entry) => entry.status === 'playing').map((entry) => entry.gameId),
+  );
+
+  const mood = input.context?.mood;
+  const rules = {
+    factors,
+    weights: input.weights,
+    hardLines: new Set(profile.hardLines),
+    ruleFactors: input.ruleFactors,
+    settings,
+    ...(mood === undefined ? {} : { mood }),
+  };
+  const scores = new Map<GameId, GameScore>();
+  for (const game of catalog.games) {
+    if (input.only !== undefined && !input.only.has(game.id)) continue;
+    const vector = vectors.get(game.id);
+    const gameLevels = levels.get(game.id);
+    if (vector === undefined || gameLevels === undefined) continue;
+    const playsLike = mostSimilar(vector, loved);
+    // A game already rated has been played: variety only steers what to play next.
+    const variety = rated.has(game.id) ? undefined : mostSimilar(vector, playing);
+    scores.set(
+      game.id,
+      scoreGame(
+        {
+          gameId: game.id,
+          levels: gameLevels,
+          spread: spreadFor(game.status, settings),
+          ...(playsLike === undefined ? {} : { playsLike }),
+          ...(variety === undefined ? {} : { variety }),
+        },
+        rules,
+      ),
+    );
+  }
+  return scores;
+}
+
+function spreadFor(status: ReleaseStatus, settings: RuleSettings): number {
+  if (status === 'early-access') return settings.earlyAccessSpread;
+  if (status === 'coming') return settings.unreleasedSpread;
+  return 0;
+}
