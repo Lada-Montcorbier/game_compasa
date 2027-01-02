@@ -6,6 +6,7 @@ export * from './ids.ts';
 export * from './migrations.ts';
 export * from './miss-reasons.ts';
 export * from './profile.ts';
+export * from './question-rules.ts';
 export * from './references.ts';
 export * from './registry.ts';
 export * from './rule-factors.ts';
