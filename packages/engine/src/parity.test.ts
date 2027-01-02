@@ -8,12 +8,20 @@ import {
   ruleFactors,
   type FactorId,
 } from '@game-compass/model';
-import { sheetCatalog, sheetExpected, sheetProfile } from '@game-compass/sheet-data';
+import {
+  sheetCatalog,
+  sheetExpected,
+  sheetFactorIds,
+  sheetProfile,
+} from '@game-compass/sheet-data';
 import { describe, expect, it } from 'vitest';
 import { levelsByGame } from './game-levels.ts';
 import { scoreCatalog, scoreWithWeights } from './score-catalog.ts';
 import type { GameScore } from './score-types.ts';
 import type { UsedWeights } from './weights.ts';
+
+/** The sheet's own 36 factors: it never knew the ones added since. */
+const sheetFactors = builtInFactors.filter((factor) => sheetFactorIds.has(factor.id));
 
 const pointsOf = (score: GameScore | undefined) => (score?.kind === 'scored' ? score.points : NaN);
 
@@ -36,13 +44,13 @@ function sheetWeights(): UsedWeights {
 const ruleOnly = scoreWithWeights({
   catalog: sheetCatalog,
   profile: sheetProfile,
-  factors: builtInFactors,
+  factors: sheetFactors,
   ruleFactors,
-  levels: levelsByGame(sheetCatalog, sheetProfile, builtInFactors),
+  levels: levelsByGame(sheetCatalog, sheetProfile, sheetFactors),
   weights: sheetWeights(),
   settings: resolveRuleSettings(sheetProfile.ruleSettings),
 });
-const endToEnd = scoreCatalog(sheetCatalog, sheetProfile, builtInFactors, ruleFactors).scores;
+const endToEnd = scoreCatalog(sheetCatalog, sheetProfile, sheetFactors, ruleFactors).scores;
 
 describe('parity with the sheet', () => {
   it('scores every game the sheet scored', () => {

@@ -22,3 +22,11 @@ const expectedSchema = z.strictObject({
 });
 
 export const sheetExpected = expectedSchema.parse(expectedJson);
+
+/**
+ * The factors the sheet scored with. Factors added since (like falls off late) are left out when
+ * the engine is checked against the sheet, since the sheet never knew them.
+ */
+export const sheetFactorIds: ReadonlySet<string> = new Set(
+  sheetExpected.weights.map((weight) => weight.factorId),
+);

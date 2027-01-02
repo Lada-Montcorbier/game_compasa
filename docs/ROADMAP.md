@@ -22,8 +22,8 @@ Design note: https://claude.ai/artifact/WieaHwCpmLYggBqcN8e4Ko. No AI; everythin
 
 - [x] Learning grows with ratings: learned share = ratings ÷ (ratings + 50), so 50% at 50 ratings (#9)
 - [x] Careful self-tuning: from 30 ratings, switch a setting only on a win of 3+ games and 5% of rated games, with average error no worse (#10)
-- [ ] Miss reasons in the model and engine: reason chips on a rating; a factor's chip corrects that game's level; other chips counted into factor suggestions (the prompt comes with the rating queue) _(this PR)_
-- [ ] Two new factors, Falls off late and Bugs / jank, with levels proposed for the owner to check, kept only if they help
+- [x] Miss reasons in the model and engine: reason chips on a rating; a factor's chip corrects that game's level; other chips counted into factor suggestions (the prompt comes with the rating queue) (#11)
+- [ ] Two new factors, Falls off late and Bugs / jank, with levels proposed for the owner to check, kept only if they help _(this PR; levels waiting for the owner's check)_
 - [ ] Smart question order for the rating queue and onboarding: band edges, wide ranges, unfamiliar factor mixes first
 - [ ] Newer ratings count a little more, once ratings carry real dates
 

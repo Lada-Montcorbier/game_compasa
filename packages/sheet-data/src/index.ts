@@ -8,4 +8,4 @@ import profileJson from './profile.json' with { type: 'json' };
 
 export const sheetCatalog: Catalog = catalogSchema.parse(catalogJson);
 export const sheetProfile: Profile = profileSchema.parse(profileJson);
-export { sheetExpected } from './expected.ts';
+export { sheetExpected, sheetFactorIds } from './expected.ts';
